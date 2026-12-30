@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio di calcolo · FinOps in pratica</title>
+<meta name="author" content="Antonello Della Rocca">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142535;--green:#176965;--rust:#aa3e20;--line:#d5dfde;--paper:#f6f5f0;color:var(--ink);font:16px/1.48 system-ui,sans-serif;background:var(--paper)}
+body,h1,h2,p{margin:0}header{background:var(--ink);color:#fff;border-top:5px solid #c6502b}main,header>div,footer{max-width:1180px;width:94%;margin:auto}header>div{padding:24px 0 30px}
+.cap{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--green)}
+header .cap{color:#abe1d8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1}
+h1{font-size:clamp(2rem,4vw,3rem);margin:.35em 0 .25em}header p{color:#d7e3e7}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:20px auto 28px;border-bottom:1px solid #b2c4c4}
+button,input{font:inherit;color:inherit;background:white;border:1px solid #b6c8c8;border-radius:6px;padding:.56em .8em;min-width:0}
+button{cursor:pointer;font-size:.88rem;font-weight:650}button:hover{background:#e8f4f2}button:focus-visible,input:focus-visible{outline:3px solid #cf622b;outline-offset:2px}
+nav button{background:transparent;border:none;border-bottom:4px solid transparent;border-radius:0;text-align:left;padding:.8em .6em;font-size:1rem}
+nav span{color:var(--green);margin-right:.5em}nav button[aria-pressed=true]{border-color:#c6502b;background:white}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);margin:8px 0}
+.intro{max-width:74ch;color:#42596a}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:24px;margin-top:22px;align-items:start}
+.panel{padding:24px;background:white;border:1px solid var(--line);border-radius:10px;min-width:0}
+#results{border-top:4px solid var(--green)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px}
+label{display:flex;flex-direction:column;justify-content:end;font-size:.85rem;font-weight:600;gap:4px}
+input{width:100%;font-size:1rem;font-variant-numeric:tabular-nums;padding:.5em .65em;font-weight:500}
+input:invalid{border-color:var(--rust)}
+h3{margin:1.35em 0 .55em;font-size:1rem}h3:first-child{margin-top:0}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.export{color:white;background:var(--green);border-color:var(--green)}.export:hover{background:var(--ink)}button:disabled{opacity:.5;cursor:default}
+strong{font-weight:680}
+.hero{font-size:clamp(1.8rem,3.8vw,2.65rem);line-height:1.2;color:var(--green);font-weight:700;letter-spacing:-.03em;margin:4px 0 13px}.warn,.warn .hero{color:var(--rust)}
+table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{padding:.49em .15em;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+td{text-align:right;font-weight:620}th{font-weight:450}
+.call{background:#e8f4f2;padding:13px 15px;border-left:3px solid var(--green);font-size:.92rem;margin-top:18px}
+.call.warn{border-color:var(--rust);background:#fff1e9}
+.small,footer{font-size:.84rem;color:#486172}footer{margin:30px auto;padding-top:16px;border-top:1px solid var(--line)}a{color:var(--green)}
+@media(max-width:850px){nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.panel{padding:16px}nav button{font-size:.9rem}}
+@media(max-width:450px){.fields{gap:10px 8px}nav button{font-size:.8rem}label{font-size:.8rem}input{padding:.5em .3em}header .cap{font-size:.67rem}}
+@media print{body{background:white}nav,.actions,header p{display:none}header,header .cap{color:var(--ink);background:white}header>div{padding:10px 0}.grid{grid-template-columns:1fr 1.1fr;gap:10px}.panel{padding:10px}tr,.call,.fields{break-inside:avoid}h3{break-after:avoid}*{font-size:10pt}input{border:none;padding:0}h1,h2{font-size:16pt}.hero{font-size:20pt}}
+@media(max-width:850px){button,nav button,input{min-height:44px}.actions{gap:10px}.hero{overflow-wrap:anywhere}table{table-layout:fixed}td{width:44%}.panel{padding:14px}nav button{padding-inline:6px}header>div{padding-block:18px}}
+@media(max-width:360px){h1{font-size:1.7rem}header .cap{letter-spacing:.055em}td,th{font-size:.84rem}}
+</style>
+<header><div><div class="cap"><span>FinOps in pratica &nbsp; / &nbsp; Antonello Della Rocca</span><span>Appendice D</span></div>
+<h1>Laboratorio di calcolo</h1><p>Modifica un dato alla volta e confronta i risultati con il caso CasaClick.</p></div></header>
+<main><nav aria-label="Esercizi"></nav><noscript>Attiva JavaScript nel browser per usare gli esercizi.</noscript>
+<section aria-labelledby="titolo"><p id="kicker" class="cap"></p><h2 id="titolo"></h2><p id="intro" class="intro"></p>
+<div class="grid"><form class="panel"><div id="inputs"></div><div id="examples" class="actions"></div>
+<div class="actions"><button type="button" id="reset">Ripristina esempio</button><button type="button" id="export" class="export">Esporta CSV</button><button type="button" id="print">Stampa</button></div></form>
+<div id="results" class="panel" aria-live="polite" aria-atomic="true"></div></div></section>
+</main><footer>© 2026 Antonello Della Rocca · <em>FinOps in pratica</em> · Testo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Codice MIT<br>Funziona offline. I dati restano in questa scheda fino alla chiusura o al ricaricamento. Gli importi sono in euro, IVA esclusa.</footer>
+<script>
+/* MIT License
+
+Copyright (c) 2026 Antonello Della Rocca
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+// SPDX-License-Identifier: MIT
+const num=(n,d=2)=>n.toLocaleString('it-IT',{useGrouping:'always',minimumFractionDigits:d,maximumFractionDigits:d}), eur=n=>num(n)+' €', pct=n=>n===null?'n.d.':num(n*100)+'%', signed=n=>(n>0?'+':'')+eur(n), round=n=>Math.round((n+Number.EPSILON)*100)/100
+function check(ok,msg){if(!ok)throw Error(msg)}
+// Ogni riga è [etichetta, valore], ogni titolo è [etichetta].
+const lessons=[
+{tab:'Fattura',title:'Riconciliare la fattura di aprile',chap:'3–6',intro:'Confronta i costi attribuiti ai due servizi con la fattura al netto dell’IVA. Nel report di showback le quote sono informative. Ogni scenario riparte dai dati di aprile. Dimezza le query di Ordini e confronta i due canoni.',
+fields:[['Importi netti'],['Fattura (€)',10500],['Ordini · diretti (€)',6000],['Catalogo · diretti (€)',3000],['Backup condivisi'],['Costo backup (€)',1000],['Ordini (GB-mese)',6000,.001],['Totale (GB-mese)',10000,.001],['Database condiviso'],['Costo database (€)',500],['Query di Ordini',1200000,1],['Query totali',2000000,1]],
+cases:[['Togli 200 €',{1:5800}],['Sposta 200 €',{1:5800,2:3200}],['Metà query di Ordini · 500 €',{7:600000,8:1400000}],['Metà query di Ordini · 420 €',{0:10420,6:420,7:600000,8:1400000}]],
+calc([f,a,b,c,x,y,d,u,v]){
+check(y&&v&&x<=y&&u<=v,'Il totale deve essere almeno pari alla quota di Ordini. Se il totale è zero, verifica i dati e scegli un criterio diverso per ripartire il costo.')
+const bk=round(c*x/y),db=round(d*u/v),s=round(a+b+c+d-f)
+return ['Scarto di quadratura',signed(s),[['Ordini',eur(a+bk+db)],['Catalogo',eur(b+c+d-bk-db)],['Totale attribuito',eur(a+b+c+d)],['Quote di Ordini'],['Backup · '+pct(x/y),eur(bk)],['Database · '+pct(u/v),eur(db)],['Quote di Catalogo'],['Backup · '+pct(1-x/y),eur(c-bk)],['Database · '+pct(1-u/v),eur(d-db)]],s?'Il totale attribuito è '+(s>0?'superiore':'inferiore')+' alla fattura. Il segno indica la direzione dello scarto. Controlla importi, sconti, storni e possibili duplicazioni.':u===600000&&v===1400000&&[420,500].includes(d)?(d===500?'Il canone resta di 500 €. Catalogo mantiene 800.000 query e la sua quota sale da 200 € a 285,71 €. CasaClick non risparmia sul database.':'Nella simulazione il canone scende da 500 € a 420 €. A parità di altre voci CasaClick risparmia 80 €, ma la quota di Catalogo sale da 200 € a 240 €.'): 'Il totale coincide. Controlla comunque le assegnazioni per servizio. Uno spostamento tra Ordini e Catalogo può lasciare lo scarto a zero.',!!s]
+}},
+{tab:'Alert',title:'Verificare una regola di alert',chap:'7',intro:'Confronta la spesa di martedì con la mediana dei quattro martedì precedenti. Prova 110 € e poi 110,01 €. La regola vale anche per i cali di spesa.',
+fields:[['Quattro martedì precedenti'],['Primo (€)',76],['Secondo (€)',78],['Terzo (€)',82],['Quarto (€)',84],['Verifica giornaliera'],['Martedì osservato (€)',55],['Soglia assoluta (€)',30],['Soglia relativa (%)',25]],
+cases:[55,110,110.01,111,49,140].map(n=>[String(n).replace('.',',')+' €',{4:n}]),
+calc([a,b,c,d,e,t,p]){
+const h=[a,b,c,d].sort((a,b)=>a-b),r=(h[1]+h[2])/2,z=e-r,abs=Math.abs(z),A=abs>t+1e-9,B=abs*100>p*r+1e-9,alert=A&&(!r||B),fmt=n=>num(n,Math.abs(n*100-Math.round(n*100))>1e-7?3:2)+' €'
+return ['Alert',alert?'Attivo':'Inattivo',[['Mediana · valori centrali '+eur(h[1])+' e '+eur(h[2]),fmt(r)],['Scostamento',(z>0?'+':'')+fmt(z)],['Variazione',r?(z>0?'+':'')+pct(z/r):'n.d.'],['Oltre '+eur(t),A?'Sì':'No'],['Oltre '+num(p)+'% della mediana',r?(B?'Sì':'No'):'Non applicabile']],r?'Lo scarto in valore assoluto deve superare entrambe le soglie. Raggiungerne una esattamente non basta.':'Con una mediana pari a zero si applica soltanto la soglia in euro.',alert]
+}},
+{tab:'Commitment',title:'Confrontare due commitment',chap:'10',intro:'Confronta due contratti annuali con canone mensile. Le unità inutilizzate scadono a fine mese. I due mesi simulati mostrano quanto conta la distribuzione dei consumi.',
+fields:[['Domanda ammissibile'],['Unità mese A',400,1],['Unità mese B',1200,1],['Prezzo a consumo (€/unità)',1,.0001],['Pacchetto 1'],['Unità al mese',1000,1],['Canone mensile (€)',700],['Pacchetto 2'],['Unità al mese',500,1],['Canone mensile (€)',400]],
+cases:[['Domanda uniforme',{0:800,1:800}],['Domanda stagionale',{0:400,1:1200}]],
+calc([a,b,p,q,k,w,l]){
+check(p&&q&&w,'Prezzo e unità incluse devono essere positivi.')
+const base=round((a+b)*p),rows=[['A consumo · bimestre',eur(base)]],totals=[base]
+for(const [i,n,m] of [[1,q,k],[2,w,l]]){
+const x=m+p*Math.max(0,a-n),y=m+p*Math.max(0,b-n),total=round(x+y),used=Math.min(a,n)+Math.min(b,n)
+totals.push(total)
+rows.push(['Pacchetto '+i],['Mese A / mese B',eur(x)+' / '+eur(y)],['Costo bimestrale',eur(total)],['Risparmio rispetto alla tariffa a consumo',signed(round(base-total))],['Utilization · quota usata del pacchetto',pct(used/(2*n))],['Coverage · quota coperta della domanda',pct(a+b?used/(a+b):null)])
+}
+const best=Math.min(...totals)
+return ['Costo minimo nel bimestre',eur(best),rows,'Costo minimo per '+['il pagamento a consumo','il pacchetto 1','il pacchetto 2'].filter((_,j)=>totals[j]===best).join(' e ')+'. Prima di firmare, simula tutti i mesi del contratto. Se l’impegno si applica su base oraria, simula ogni ora separatamente.']
+}},
+{tab:'Risparmi',title:'Verificare il risparmio sulle istanze',chap:'8, 11 e 12',intro:'Isola l’effetto dei volumi sul costo cloud del servizio Ordini. Il beneficio cloud include il costo della migrazione. Il lavoro interno si valuta a parte. Prova il consuntivo alternativo da 6.435 € e confronta tre possibili cause dello scarto.',
+fields:[['Modello di costo'],['Ordini di aprile',150000,1],['Ordini di giugno',140000,1],['Costo variabile per ordine (€/ordine)',.03,.0001],['Costi fissi iniziali (€)',2400],['Nuovi costi fissi (€)',2100],['Migrazione (€)',60],['Giugno · costo attribuito a Ordini (€)',6378],['Soglia di materialità (€)',50],['Previsioni'],['Ordini di luglio',140000,1],['Backup e log ricorrenti (€)',18],['Budget di dicembre (€)',9000],['Ordini senza buono',180000,1],['Clienti abituali · ordini',200000,1],['Offerta estesa · ordini',240000,1],['Lavoro interno'],['Ore di lavoro',8,.25],['Costo orario (€/ora)',45]],
+cases:[['Giugno · 6.378 €',{6:6378}],['Giugno · 6.435 €',{6:6435}]],
+calc([apr,n,p,a,b,m,f,t,j,g,budget,x,y,z,hours,rate]){
+const original=round(a+apr*p),before=round(a+n*p),after=round(b+n*p+m),r=round(f-after),benefit=round(before-after),warn=Math.abs(r)>t
+const rows=[['Aprile · modello iniziale',eur(original)],['Effetto volumi',signed(round(before-original))],['Giugno · sola variazione dei volumi',eur(before)],['Giugno atteso con migrazione',eur(after)],['Residuo da spiegare',signed(r)],['Variazione totale da aprile',signed(round(f-original))],['Se il residuo è indipendente'],['Giugno senza intervento, residuo incluso',eur(before+r)],['Risparmio cloud stimato',eur(benefit)]]
+const labor=round(hours*rate)
+rows.push(['Valutazione economica · residuo indipendente'],['Costo del lavoro interno',eur(labor)],['Saldo del primo mese',signed(round(benefit-labor))])
+if(r>0)rows.push(['Tre ipotesi sul residuo di '+eur(r)],['Dischi lasciati attivi · risparmio cloud',eur(benefit-r)],['Errore di riparto · risparmio cloud dopo la correzione',eur(benefit)],['Nuova funzione · spesa senza modifica',eur(before+r)],['Nuova funzione · risparmio cloud',eur(benefit)])
+rows.push(['Forecast di luglio'],['Base mensile con backup e log',eur(b+g)],['Spesa prevista',eur(b+g+j*p)],['Reforecast di dicembre'])
+for(const [label,o] of [['Nessun buono',x],['Clienti abituali',y],['Offerta estesa',z]]){
+const val=round(b+g+o*p)
+rows.push([label,eur(val)],['Margine sul budget',signed(round(budget-val))])
+}
+return ['Residuo di giugno',signed(r),rows,(warn?'Soglia superata. Verifica la causa prima di confermare il beneficio. ':'Scarto entro la soglia prevista. ')+ 'Nel caso base i 18 € sono indipendenti dalla modifica. Le previsioni usano solo la quota ricorrente indicata, anche nelle simulazioni alternative. Verifica la tenuta delle istanze ai picchi di dicembre.',warn]
+}}
+]
+const el=id=>document.getElementById(id),form=document.querySelector('form'),nav=document.querySelector('nav')
+const defaults=lessons.map(l=>l.fields.filter(f=>f.length>1).map(f=>String(f[1]))),state=defaults.map(v=>v.slice())
+let i=0,csv=''
+function show(n){
+i=n
+const l=lessons[i]
+Array.from(nav.children).forEach((a,k)=>a.setAttribute('aria-pressed',String(k===i)))
+el('kicker').textContent='D'+(i+1)+' · '+(/[–,]| e /.test(l.chap)?'Capitoli ':'Capitolo ')+l.chap
+el('titolo').textContent=l.title
+el('intro').textContent=l.intro
+let j=0,html=''
+for(const [name,v,step] of l.fields){
+if(v===undefined)html+=(html?'</div>':'')+'<h3>'+name+'</h3><div class="fields">'
+else html+='<label>'+name+'<input type="number" min="0" max="1000000000" required step="'+(step||.01)+'" value="'+state[i][j++]+'"></label>'
+}
+el('inputs').innerHTML=html+'</div>'
+el('examples').replaceChildren()
+for(const [title,values] of l.cases){
+const btn=document.createElement('button')
+btn.type='button';btn.textContent=title
+btn.onclick=()=>{if(i===0)form.querySelectorAll('input').forEach((e,j)=>e.value=defaults[i][j]);for(const key in values)form.querySelectorAll('input')[key].value=values[key];update()}
+el('examples').append(btn)
+}
+update()
+}
+function update(){
+const l=lessons[i],fields=l.fields.filter(f=>f.length>1),inputs=Array.from(form.querySelectorAll('input'))
+state[i]=inputs.map(e=>e.value)
+try{
+inputs.forEach((e,j)=>check(e.validity.valid,'Verifica il campo «'+fields[j][0]+'». Inserisci un numero da 0 a un miliardo'+(e.step==='1'?' senza decimali.':e.step==='0.01'?' con al massimo due decimali.':' con la precisione indicata dal campo.')))
+const [title,value,rows,note,warn]=l.calc(inputs.map(e=>e.valueAsNumber))
+let html='<div class="cap">'+title+'</div><div class="hero '+(warn?'warn':'')+'">'+value+'</div><table>'
+for(const [k,v] of rows)html+=v===undefined?'</table><h3>'+k+'</h3><table>':'<tr><th scope="row">'+k+'</th><td>'+v+'</td></tr>'
+el('results').innerHTML=html+'</table><div class="call '+(warn?'warn':'')+'">'+note+'</div>'
+csv=[['D'+(i+1),l.title],...fields.map(([name],j)=>[name,state[i][j].replace('.',',')]),[title,value],...rows].map(row=>row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(';')).join('\r\n')
+el('export').disabled=false
+}catch(e){el('results').textContent=e.message;el('export').disabled=true}
+}
+lessons.forEach((l,n)=>{const a=document.createElement('button');a.innerHTML='<span>D'+(n+1)+'</span> '+l.tab;a.onclick=()=>show(n);nav.append(a)})
+form.oninput=update;form.onsubmit=e=>e.preventDefault()
+el('print').onclick=()=>window.print()
+el('reset').onclick=()=>{state[i]=defaults[i].slice();show(i)}
+el('export').onclick=()=>{const a=document.createElement('a');a.download='FinOps-D'+(i+1)+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+show(0)
+</script>
+</html>

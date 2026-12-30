@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps in pratica · Il manuale gratuito di Antonello Della Rocca</title>
+<meta name="description" content="Come leggere la spesa cloud e decidere dove intervenire. Un manuale in italiano che spiega il FinOps Framework da zero, con 13 capitoli, 7 schede compilabili e 4 esercizi interattivi.">
+<meta name="author" content="Antonello Della Rocca">
+<meta name="theme-color" content="#142535">
+<link rel="icon" href="segno.svg">
+<link rel="canonical" href="https://antodr.github.io/finops-in-pratica/">
+<meta property="og:type" content="book">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="FinOps in pratica · Antonello Della Rocca">
+<meta property="og:description" content="Quanto costa davvero un ordine? Segui il caso CasaClick dalla fattura alla verifica dei risparmi. Libro, schede e laboratorio gratuiti.">
+<meta property="og:url" content="https://antodr.github.io/finops-in-pratica/">
+<meta property="og:image" content="https://antodr.github.io/finops-in-pratica/anteprima.jpg">
+<meta property="og:image:alt" content="FinOps in pratica, manuale di Antonello Della Rocca con laboratorio e schede operative">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#libro">Vai al libro</a>
+<header><div class="wrap top">
+<a class="brand" href="#inizio"><img src="segno.svg" alt="" width="34" height="34">Antonello Della Rocca</a>
+<nav aria-label="Sezioni"><a href="#esempio">Il caso</a><a href="#indice">Indice</a><a href="#risorse">Risorse</a><a href="#autore">Autore</a></nav>
+<a class="outline" href="Laboratorio-FinOps.html">Laboratorio <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="libro">
+<div class="hero wrap">
+<div class="intro">
+<p class="label">Manuale gratuito in italiano</p>
+<h1>FinOps <br><em>in pratica</em></h1>
+<p class="sub">Come leggere la spesa cloud<br>e decidere dove intervenire.</p>
+<p class="copy">Segui un negozio online dalla prima fattura alla verifica dei risparmi. Il libro spiega il FinOps Framework da zero, anche a chi non conosce il cloud. Rifai i conti con i dati di CasaClick.</p>
+<div class="buttons"><a class="btn" href="FinOps-in-pratica.pdf" download>Scarica il PDF <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg></a>
+<a class="link" href="FinOps-in-pratica.pdf">Leggi online <span aria-hidden="true">↗</span></a></div>
+<p class="meta">71 pagine &nbsp; · &nbsp; 5,1 MB &nbsp; · &nbsp; Nessuna registrazione</p>
+</div>
+<div class="stage">
+<div class="grid"></div>
+<svg class="art" viewBox="0 0 540 580" aria-hidden="true"><circle cx="266" cy="295" r="248" fill="#dceae3"/><g stroke="#98b9ad" opacity=".8"><path d="M35 236h470M29 301h480M38 366h471M108 107v367M431 83v394" stroke-dasharray="3 7"/></g><path d="M8 418l92-81 167 18L405 180l52 24 72-93" fill="none" stroke="#d89525" stroke-width="4"/><path d="M510 114l22-9 1 24Z" fill="#d89525"/><circle cx="457" cy="204" r="7" stroke="#d89525" stroke-width="4" fill="#fbf8f1"/></svg>
+<a class="book" href="FinOps-in-pratica.pdf" aria-label="Apri il libro in PDF"><img src="Copertina.jpeg" alt="Copertina di FinOps in pratica di Antonello Della Rocca" width="1752" height="2336" fetchpriority="high"></a>
+</div></div>
+<section class="demo" id="esempio"><div class="wrap duo">
+<div><p class="label">CasaClick &nbsp; / &nbsp; Caso simulato</p>
+<h2>Quanto costa<br>davvero un ordine?</h2>
+<p>A marzo 100.000 ordini sono costati 5.000 €. Ad aprile gli ordini salgono a 150.000 e il report indica 6.000 €. Il costo per ordine sembra sceso del 20%.</p>
+<p>Dal report di aprile mancano però due voci già incluse a marzo. Aggiungile al conto e osserva quanto cambia il risultato. Nel libro il conto completo arriva alla fine del capitolo 5.</p>
+<a class="link" href="FinOps-in-pratica.pdf#page=19">Leggi il capitolo 5 <span aria-hidden="true">↗</span></a></div>
+<form id="conto" autocomplete="off">
+<fieldset><legend>Costi di aprile</legend>
+<div class="row"><span>Spesa diretta</span><strong>6.000 €</strong></div>
+<label class="row"><input type="checkbox" value="600">Quota backup <strong>+600 €</strong></label>
+<label class="row"><input type="checkbox" value="300">Quota database <strong>+300 €</strong></label>
+</fieldset>
+<div aria-live="polite"><div class="row total">Totale <strong id="somma">6.000 €</strong></div>
+<div class="bars"><div>Marzo <b>5 cent</b></div><i></i><div>Aprile <b id="costo">4 cent</b></div><i id="bar"></i></div>
+<p id="esito">−20% per ordine. Mancano ancora due voci.</p></div>
+<noscript>Con entrambe le quote il costo sale a 6.900 €, cioè 4,6 centesimi per ordine (−8%). Attiva JavaScript per provare gli scenari.</noscript>
+</form>
+</div></section>
+<section class="wrap duo" id="indice"><div><p class="label">Dentro il libro</p><h2>Da dove iniziare?</h2>
+<p>Se parti da zero, comincia dalla <a href="FinOps-in-pratica.pdf#page=5">prefazione</a>. Spiega che cos’è il FinOps e le tre fasi del suo Framework. I capitoli raccontano una storia sola e conviene leggerli in ordine.</p><p>Se devi motivare un risparmio, vai al capitolo 11. Se stai avviando il FinOps in azienda, il capitolo 13 propone un piano per i primi 90 giorni.</p><p class="meta">13 capitoli &nbsp; / &nbsp; 6 appendici</p></div>
+<div class="toc">
+<details open><summary>Capire che cosa è cambiato</summary>
+<a href="FinOps-in-pratica.pdf#page=7"><small>01</small>Mille euro in più<span>7</span></a>
+<a href="FinOps-in-pratica.pdf#page=10"><small>02</small>Chi può spiegare la differenza?<span>10</span></a>
+<a href="FinOps-in-pratica.pdf#page=13"><small>03</small>Dalla fattura al servizio<span>13</span></a>
+</details>
+<details><summary>Attribuire i costi</summary>
+<a href="FinOps-in-pratica.pdf#page=16"><small>04</small>Di chi è questa risorsa?<span>16</span></a>
+<a href="FinOps-in-pratica.pdf#page=19"><small>05</small>Un database per due reparti<span>19</span></a>
+<a href="FinOps-in-pratica.pdf#page=22"><small>06</small>Che cosa vede il reparto?<span>22</span></a>
+</details>
+<details><summary>Scegliere un intervento</summary>
+<a href="FinOps-in-pratica.pdf#page=25"><small>07</small>Il picco del martedì<span>25</span></a>
+<a href="FinOps-in-pratica.pdf#page=28"><small>08</small>Quanto spenderemo a Natale?<span>28</span></a>
+<a href="FinOps-in-pratica.pdf#page=31"><small>09</small>Possiamo ridurre la capacità?<span>31</span></a>
+<a href="FinOps-in-pratica.pdf#page=34"><small>10</small>Quanto conviene impegnarsi?<span>34</span></a>
+</details>
+<details><summary>Verificare i risultati</summary>
+<a href="FinOps-in-pratica.pdf#page=37"><small>11</small>Dove sono finiti i risparmi?<span>37</span></a>
+<a href="FinOps-in-pratica.pdf#page=41"><small>12</small>La riunione di fine mese<span>41</span></a>
+<a href="FinOps-in-pratica.pdf#page=44"><small>13</small>I primi 90 giorni<span>44</span></a>
+</details>
+<details><summary>Appendici operative</summary>
+<a href="FinOps-in-pratica.pdf#page=47"><small>A</small>Il Framework e le parole del libro<span>47</span></a>
+<a href="FinOps-in-pratica.pdf#page=53"><small>B</small>Fascicolo di chiusura mensile<span>53</span></a>
+<a href="FinOps-in-pratica.pdf#page=56"><small>C</small>Procedure per anomalie e modifiche tecniche<span>56</span></a>
+<a href="FinOps-in-pratica.pdf#page=58"><small>D</small>Laboratorio di calcolo<span>58</span></a>
+<a href="FinOps-in-pratica.pdf#page=60"><small>E</small>Bibliografia ragionata<span>60</span></a>
+<a href="FinOps-in-pratica.pdf#page=64"><small>F</small>Casi particolari<span>64</span></a>
+</details>
+
+</div></section>
+<section id="risorse"><div class="wrap">
+<p class="label">Strumenti gratuiti</p><h2>Porta i conti in riunione.</h2>
+<div class="resources">
+<article><small>01 &nbsp; / &nbsp; INTERATTIVO</small><h3>Laboratorio</h3><p>Modifica i volumi, prova le soglie di allarme e confronta due offerte. Quattro esercizi con risultati esportabili in CSV.</p><a class="link" href="Laboratorio-FinOps.html">Prova nel browser ↗</a></article>
+<article><small>02 &nbsp; / &nbsp; PDF COMPILABILE</small><h3>Schede operative</h3><p>Sette modelli per la chiusura mensile, il riparto delle spese, le anomalie e le modifiche tecniche.</p><a class="link" href="Schede-operative.pdf" download>Scarica le schede ↓</a></article>
+<article><small>03 &nbsp; / &nbsp; ZIP · 4,1 MB</small><h3>Pacchetto completo</h3><p>Libro, schede e laboratorio in un unico archivio. Estrai i file e apri il laboratorio HTML anche senza connessione.</p><a class="link" href="FinOps-in-pratica.zip" download>Scarica tutto ↓</a></article>
+</div></div></section>
+<section class="wrap duo" id="autore"><div><p class="label">L’autore</p><h2>Antonello<br>Della Rocca</h2><a class="link" href="https://www.linkedin.com/in/antonellodellarocca/">Contattami su LinkedIn ↗</a></div>
+<div><blockquote>«Ho deciso di rendere questo manuale gratuito e di condividerlo su GitHub, nella speranza che possa essere utile anche a chi non ha la possibilità di seguire percorsi di formazione specialistica.»</blockquote>
+<p>Ho ideato CasaClick, i personaggi e le situazioni che racconto nel libro. Per la stesura dei testi, l’approfondimento delle fonti e la preparazione dei materiali a corredo mi sono affidato all’intelligenza artificiale. <a href="FinOps-in-pratica.pdf#page=4">Leggi la nota dell’autore</a>.</p>
+<p>Hai rifatto un calcolo e ottenuto un risultato diverso? <a href="https://github.com/antodr/finops-in-pratica/issues/new">Segnalalo su GitHub</a> indicando la pagina e usando solo dati di fantasia.</p></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Antonello Della Rocca</span><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">Libro CC BY-SA 4.0</a><a href="LICENSES/MIT.txt">Codice MIT</a><a href="https://github.com/antodr/finops-in-pratica">GitHub ↗</a><a href="#inizio">Torna su ↑</a></div></footer>
+<script>
+const form=document.querySelector('#conto'), el=id=>document.getElementById(id);
+function aggiorna(){
+ const v=[...form.querySelectorAll('input:checked')],s=6000+v.reduce((n,x)=>n+Number(x.value),0);
+ el('somma').textContent=s.toLocaleString('it-IT',{useGrouping:'always'})+' €';
+ el('costo').textContent=(s/1500).toLocaleString('it-IT')+' cent';
+ el('bar').style.width=s/75+'%';
+ el('esito').textContent='−'+Math.round(100-s/75)+'% per ordine. '+['Mancano ancora due voci.','Manca ancora una voce.','Ora i due mesi includono le stesse voci.'][v.length];
+}
+form.addEventListener('change',aggiorna);window.addEventListener('pageshow',aggiorna);aggiorna()
+</script></body></html>
