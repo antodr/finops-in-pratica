@@ -31,7 +31,7 @@ Nel pacchetto trovi il libro, [sette schede PDF compilabili](Schede-operative.pd
 
 ## Come ho scritto il libro
 
-Ho ideato CasaClick, i personaggi e le situazioni che racconto nel libro. Per la stesura dei testi, l’approfondimento delle fonti e la preparazione dei materiali a corredo mi sono affidato all’intelligenza artificiale.
+Ho ideato CasaClick, i personaggi e le situazioni, e ho scelto che cosa raccontare e con quale taglio. Nella stesura, nelle revisioni e nella verifica delle fonti mi sono aiutato con l’intelligenza artificiale.
 
 Nella nota dell’autore, a pagina 4 del [manuale](FinOps-in-pratica.pdf), racconto come è nato questo lavoro.
 
