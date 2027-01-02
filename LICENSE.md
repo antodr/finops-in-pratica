@@ -4,7 +4,7 @@
 
 ## Libro e grafica originale · CC BY-SA 4.0
 
-Il testo, gli esempi, le tabelle, gli esercizi, le schede, le copertine e la grafica originale sono distribuiti con licenza [Creative Commons Attribuzione – Condividi allo stesso modo 4.0 Internazionale](https://creativecommons.org/licenses/by-sa/4.0/deed.it) (SPDX `CC-BY-SA-4.0`). Vale per ogni formato del libro, inclusi Markdown, HTML, Word e PDF.
+Il testo, gli esempi, le tabelle, le copertine e la grafica originale sono distribuiti con licenza [Creative Commons Attribuzione – Condividi allo stesso modo 4.0 Internazionale](https://creativecommons.org/licenses/by-sa/4.0/deed.it) (SPDX `CC-BY-SA-4.0`). Vale per ogni formato del libro, inclusi Markdown, HTML, Word e PDF.
 
 Puoi condividere e adattare questi materiali anche per fini commerciali. Riconosci la paternità dell’opera, conserva il riferimento alla licenza, indica le modifiche e fornisci un collegamento alla fonte quando disponibile. Distribuisci gli adattamenti alle condizioni di condivisione previste dalla licenza. Non imporre restrizioni aggiuntive.
 
