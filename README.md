@@ -15,11 +15,13 @@ Ho scritto questa guida per chi deve rispondere a domande come questa insieme a 
 
 I capitoli raccontano una storia sola e conviene leggerli in ordine. Se cerchi una risposta precisa, parti da qui.
 
-- **Prefazione** · Che cos’è il FinOps e quali sono le tre fasi del Framework?
-- **Capitolo 5** · Come si divide il costo di un database condiviso?
-- **Capitolo 11** · Quanto sarebbe scesa la spesa per il solo calo degli ordini?
-- **Capitolo 13** · Come avviare il FinOps nei primi 90 giorni?
-- **Appendice A** · Dove trovo la mappa completa del Framework e le parole del libro?
+| Domanda | Dove |
+| :--- | :--- |
+| Che cos’è il FinOps e quali sono le tre fasi del Framework? | Prefazione |
+| Come si divide il costo di un database condiviso? | Capitolo 5 |
+| Quanto sarebbe scesa la spesa per il solo calo degli ordini? | Capitolo 11 |
+| Come avviare il FinOps nei primi 90 giorni? | Capitolo 13 |
+| Dove trovo la mappa completa del Framework e le parole del libro? | Appendice A |
 
 Il libro ha 71 pagine, 13 capitoli e 6 appendici. L’appendice F raccoglie i casi particolari e si può saltare senza perdere il filo.
 
@@ -27,7 +29,7 @@ Il libro ha 71 pagine, 13 capitoli e 6 appendici. L’appendice F raccoglie i ca
 
 ## Prova i calcoli
 
-Nel pacchetto trovi il libro, [sette schede PDF compilabili](Schede-operative.pdf) e il laboratorio interattivo. Estrai lo ZIP e apri **Laboratorio-FinOps.html** nel browser. Funziona offline. Nell’esercizio D4 puoi cambiare il numero degli ordini e verificare il risultato del capitolo 11.
+Nel pacchetto trovi il libro, [sette schede PDF compilabili](Schede-operative.pdf) e il laboratorio interattivo. Estrai lo ZIP e apri `Laboratorio-FinOps.html` nel browser. Funziona offline. Nell’esercizio D4 puoi cambiare il numero degli ordini e verificare il risultato del capitolo 11.
 
 ## Come ho scritto il libro
 
